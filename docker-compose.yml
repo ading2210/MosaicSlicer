@@ -1,0 +1,16 @@
+# docker-compose.yml
+services:
+  mosaicslicer:
+    container_name: mosaicslicer
+#    privileged: true
+    user: 1000:1000 # ensure this matches for compatibility
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - 3123:3123 # default 3123
+    entrypoint: ["/bin/bash", "-c"]
+    command: ["http-server ./dist -p 3123"]
+    tty: true  # Keep the terminal open
+    stdin_open: true  # Keep stdin open for the interactive terminal
