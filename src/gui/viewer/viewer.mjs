@@ -46,8 +46,9 @@ const buildplate_shell_material = new THREE.MeshPhysicalMaterial({
 });
 
 async function load_buildplate(model_filename, scene) {
-  if (buildplate_mesh)
+  if (buildplate_mesh) {
     scene.add(buildplate_mesh);
+  }
   else {
     let res = await fetch("resources/meshes/" + model_filename);
 
@@ -57,10 +58,12 @@ async function load_buildplate(model_filename, scene) {
         buildplate_material
       );
     }
-    else if (model_filename.endsWith(".stl"))
+    else if (model_filename.endsWith(".stl")) {
       buildplate_mesh = new THREE.Mesh(stl_loader.parse(await res.arrayBuffer()), buildplate_material);
-    else
+    }
+    else {
       throw new TypeError("Build plate model is of unsupported type; Valid types are '.stl' or '.3mf'");
+    }
 
     buildplate_mesh.position.set(0, 0, 0);
     scene.add(buildplate_mesh);

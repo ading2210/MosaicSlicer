@@ -14,7 +14,7 @@ expand_bar.addEventListener("click", () => {
 
   expand_bar.querySelector("cura-icon").setAttribute(
     "icon-name",
-    "ionicons_chevron_" + (sidebar.classList.contains("expanded") ? "down" : "up") + "_outline"
+    sidebar.classList.contains("expanded") ? "chevronDownOutline" : "chevronUpOutline"
   );
 });
 

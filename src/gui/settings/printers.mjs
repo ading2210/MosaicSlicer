@@ -3,8 +3,7 @@ import { resolve_printer } from "../../settings/definitions.mjs";
 import { load_container, set_active_printer } from "../../settings/index.mjs";
 import { notify } from "../notifications.mjs";
 
-const add_printer_buttons =
-  document.getElementsByClassName("add-printer-button");
+const add_printer_buttons = document.getElementsByClassName("add-printer-button");
 
 const add_printer_dialog = document.getElementById("add-printer-dialog");
 const add_printer_dialog_options = document.getElementById(
@@ -40,7 +39,7 @@ function add_printer() {
       bar.appendChild(manufacturer_name);
 
       let status_icon = document.createElement("cura-icon");
-      status_icon.setAttribute("icon-name", "ionicons_chevron_down_outline");
+      status_icon.setAttribute("icon-name", "chevronDownOutline");
       bar.appendChild(status_icon);
 
       bar.addEventListener("click", () => {

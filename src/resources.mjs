@@ -1,5 +1,5 @@
 import untar from "untar-sync";
-import pako from "pako";
+import * as pako from "pako";
 import * as ini from "ini";
 
 const text_decoder = new TextDecoder();

@@ -24,13 +24,15 @@ import DocumentFilled from "cura_icons/default/DocumentFilled.svg";
 import Clock from "cura_icons/default/Clock.svg";
 
 //general icons from ionicons
-import ionicons_folder_outline from "ionicons/dist/svg/folder-outline.svg";
-import ionicons_resize_outline from "ionicons/dist/svg/resize-outline.svg";
-import ionicons_move_outline from "ionicons/dist/svg/move-outline.svg";
-import ionicons_reload_outline from "ionicons/dist/svg/reload-outline.svg";
-import ionicons_chevron_down_outline from "ionicons/dist/svg/chevron-down-outline.svg";
-import ionicons_chevron_up_outline from "ionicons/dist/svg/chevron-up-outline.svg";
-import ionicons_close_outline from "ionicons/dist/svg/close-outline.svg";
+import {
+  chevronDownOutline,
+  chevronUpOutline,
+  closeOutline,
+  folderOutline,
+  moveOutline,
+  reloadOutline,
+  resizeOutline
+} from "ionicons/icons";
 
 const icons_raw = {
   Printer,
@@ -52,13 +54,13 @@ const icons_raw = {
 
   Clock,
 
-  ionicons_folder_outline,
-  ionicons_resize_outline,
-  ionicons_move_outline,
-  ionicons_reload_outline,
-  ionicons_chevron_down_outline,
-  ionicons_chevron_up_outline,
-  ionicons_close_outline
+  folderOutline,
+  resizeOutline,
+  moveOutline,
+  reloadOutline,
+  chevronDownOutline,
+  chevronUpOutline,
+  closeOutline
 };
 export const icons = {};
 const parser = new DOMParser();
@@ -85,8 +87,10 @@ class CuraIconElement extends HTMLElement {
 
 function init() {
   for (let [icon_name, icon_data_url] of Object.entries(icons_raw)) {
-    let icon_b64 = icon_data_url.replace("data:image/svg+xml;base64,", "");
-    let icon_str = atob(icon_b64);
+    const icon_data = icon_data_url.slice(icon_data_url.indexOf(",") + 1);
+    const icon_str = icon_data_url.startsWith("data:image/svg+xml;base64,")
+      ? atob(icon_data)
+      : icon_data;
 
     let svg_doc = parser.parseFromString(icon_str, "image/svg+xml");
     let svg = svg_doc.getElementsByTagName("svg")[0];

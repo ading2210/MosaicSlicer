@@ -49,20 +49,25 @@ export function format_gcode(gcode) {
     let expression_str = JSON.stringify(chunk.expression);
     let extruder_nr_str = JSON.stringify(chunk.extruder_nr_expr ?? "-1");
 
-    if (typeof chunk === "string")
+    if (typeof chunk === "string") {
       lines.push([indent, `gcode += ${JSON.stringify(chunk)}`]);
-    else if (chunk.condition == null)
+    }
+    else if (chunk.condition == null) {
       lines.push([indent, `gcode += str(resolve(${expression_str}, ${extruder_nr_str}))`]);
+    }
     else if (chunk.condition === "if") {
       lines.push([indent, `if resolve(${expression_str}, ${extruder_nr_str}):`]);
       indent += 2;
     }
-    else if (chunk.condition === "elif")
+    else if (chunk.condition === "elif") {
       lines.push([indent - 2, `elif resolve(${expression_str}, ${extruder_nr_str}):`]);
-    else if (chunk.condition === "else")
+    }
+    else if (chunk.condition === "else") {
       lines.push([indent - 2, `else:`]);
-    else if (chunk.condition === "endif")
+    }
+    else if (chunk.condition === "endif") {
       indent -= 2;
+    }
   }
 
   let python_str = "import json\n";

@@ -61,8 +61,9 @@ export class LayerLineGeometry extends BufferGeometry {
     // If the there are only two points in total it has to
     // be handled separately as the add mehtod only starts
     // segment generation at min 3 points.
-    if (this.pointsBuffer.length == 2)
+    if (this.pointsBuffer.length == 2) {
       this.generateSegment(0);
+    }
     else {
       // In all other cases generate the last segment.
       this.generateSegment(1);

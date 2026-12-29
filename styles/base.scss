@@ -93,6 +93,15 @@ cura-icon {
   svg {
     height: 100%;
   }
+
+  .ionicon-fill-none {
+    fill: none;
+    stroke: currentColor;
+  }
+
+  .ionicon-stroke-width {
+    stroke-width: 32px;
+  }
 }
 
 .flex-spacer {

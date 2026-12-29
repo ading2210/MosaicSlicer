@@ -59,10 +59,12 @@ export async function parse(gcode) {
           vector: last_vector.clone()
         });
       }
-      else if (command_args[0] == "G90")
+      else if (command_args[0] == "G90") {
         relative = false;
-      else if (command_args[0] == "G91")
+      }
+      else if (command_args[0] == "G91") {
         relative = true;
+      }
       else if (command_args[0] == "G92") {
         let params = Object.fromEntries(command_args.slice(1).map(p => [p[0], parseFloat(p.substring(1))]));
 

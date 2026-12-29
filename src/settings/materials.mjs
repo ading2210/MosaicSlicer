@@ -112,8 +112,9 @@ export function deserialize_xml(material_xml) {
       let color = entry.getElementsByTagName("color")[0];
       let label = entry.getElementsByTagName("label")[0];
 
-      if (label != null && label.textContent != null)
+      if (label != null && label.textContent != null) {
         metadata.name = label.textContent;
+      }
       else {
         if (material.textContent == null)
           metadata.name = "Unknown Material";
@@ -163,8 +164,9 @@ export function deserialize_xml(material_xml) {
   let settings = data.querySelectorAll("settings>setting");
   for (let entry of settings) {
     let key = entry.getAttribute("key") ?? null;
-    if (key in __material_settings_setting_map)
+    if (key in __material_settings_setting_map) {
       common_setting_values[__material_settings_setting_map[key]] = setting_entry(entry);
+    }
     else if (key in __unmapped_settings) {
       if (key == "hardware compatible")
         common_compatibility = ["yes", "unknown"].includes(entry.textContent);
@@ -183,8 +185,9 @@ export function deserialize_xml(material_xml) {
       settings: {}
     };
     for (let child of machine_element.children) {
-      if (child.tagName === "machine_identifier")
+      if (child.tagName === "machine_identifier") {
         machine_setting.ids.push(child.getAttribute("product"));
+      }
       else if (child.tagName === "setting") {
         let key = child.getAttribute("key") ?? null;
         let setting_key = __material_settings_setting_map[key];

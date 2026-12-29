@@ -46,10 +46,12 @@ export function create_setting_element(container_stack, sections, setting) {
     unit.remove();
     value = select;
   }
-  else if (setting.type === "bool")
+  else if (setting.type === "bool") {
     value.type = "checkbox";
-  else if (setting.type === "str")
+  }
+  else if (setting.type === "str") {
     value.type = "text";
+  }
 
   let input_callback = setting_changed.bind({}, container_stack, sections, setting);
   value.oninput = input_callback;
